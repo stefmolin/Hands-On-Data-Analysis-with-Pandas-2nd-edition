@@ -89,6 +89,18 @@ $ cd Hands-On-Data-Analysis-with-Pandas-2nd-edition
 ~/Hands-On-Data-Analysis-with-Pandas-2nd-edition$ conda env create --file environment.yml
 ```
 
+### Verify the Conda environment
+
+After creating the environment with `environment.yml` on either platform, run these commands from the repository root:
+
+```shell
+conda activate book_env
+python -c "import sys, pandas; print(sys.executable, pandas.__version__)"
+python -m jupyterlab ch_01/checking_your_setup.ipynb
+```
+
+If a notebook reports a missing package even though the terminal finds it, run `import sys; print(sys.executable)` in a notebook cell. Compare the interpreter paths. If they differ, use **Kernel → Change Kernel** to select the environment you just activated, then rerun the setup notebook.
+
 ## Solutions
 Each chapter comes with exercises. The solutions for chapters 1-11 can be found [here](./solutions). Since the exercises in chapter 12 are open-ended, no solutions are provided.
 
